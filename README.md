@@ -1,11 +1,26 @@
-<div align="center">
+# Prompt Readiness Checker
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+analise o prompt e verifique se precisa melhorar ou podemos dar andamento?
 
-  <h1>Built with AI Studio</h2>
+This project was built with [Lovable](https://lovable.dev).
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+**Live app**: https://prompt-readiness-checker.lovable.app
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Build with Lovable
 
-</div>
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/dba4d797-c452-4b78-9458-9b60cf03b719).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
+```

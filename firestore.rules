@@ -1,0 +1,248 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptInt(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is int && data[key] >= 0 && data[key] <= 10000000);
+    }
+
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && isOptStr(data, 'displayName', 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserSettings(data, userId) {
+      return data.keys().hasAll(['ownerId', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'sender_name', 'company_name', 'offer_description', 'signature', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && isOptStr(data, 'sender_name', 160)
+        && isOptStr(data, 'company_name', 160)
+        && isOptStr(data, 'offer_description', 1000)
+        && isOptStr(data, 'signature', 400)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'country', 'has_google_business',
+          'site_status', 'source', 'stage', 'do_not_contact',
+          'score', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'segment', 'cnpj', 'cnpj_norm', 'country', 'state', 'city',
+          'neighborhood', 'postal_code', 'address', 'phone', 'phone_norm', 'whatsapp',
+          'email', 'instagram', 'facebook', 'website', 'domain_norm',
+          'has_google_business', 'reviews_count', 'site_status', 'site_check_notes', 'site_checked_at',
+          'source', 'source_detail', 'stage', 'assignee', 'notes',
+          'do_not_contact', 'do_not_contact_reason', 'score',
+          'contacted_at', 'responded_at', 'meeting_at', 'converted_at', 'last_activity_at',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.country is string && data.country.size() >= 1 && data.country.size() <= 80
+        && data.has_google_business is bool
+        && data.do_not_contact is bool
+        && data.score is int && data.score >= 0 && data.score <= 200
+        && data.source is string && data.source.size() >= 1 && data.source.size() <= 100
+        && data.site_status in [
+          'nao_verificado', 'sem_site_identificado', 'sem_site_confirmado',
+          'possui_site', 'fora_do_ar', 'desatualizado'
+        ]
+        && data.stage in [
+          'novo', 'qualificado', 'primeiro_contato', 'aguardando', 'respondeu',
+          'reuniao', 'proposta', 'negociacao', 'convertido', 'perdido'
+        ]
+        && isOptStr(data, 'segment', 100)
+        && isOptStr(data, 'cnpj', 32)
+        && isOptStr(data, 'cnpj_norm', 32)
+        && isOptStr(data, 'state', 10)
+        && isOptStr(data, 'city', 120)
+        && isOptStr(data, 'neighborhood', 120)
+        && isOptStr(data, 'postal_code', 20)
+        && isOptStr(data, 'address', 300)
+        && isOptStr(data, 'phone', 40)
+        && isOptStr(data, 'phone_norm', 40)
+        && isOptStr(data, 'whatsapp', 40)
+        && isOptStr(data, 'email', 160)
+        && isOptStr(data, 'instagram', 160)
+        && isOptStr(data, 'facebook', 200)
+        && isOptStr(data, 'website', 250)
+        && isOptStr(data, 'domain_norm', 250)
+        && isOptInt(data, 'reviews_count')
+        && isOptStr(data, 'site_check_notes', 1000)
+        && isOptStr(data, 'site_checked_at', 64)
+        && isOptStr(data, 'source_detail', 200)
+        && isOptStr(data, 'assignee', 120)
+        && isOptStr(data, 'notes', 2000)
+        && isOptStr(data, 'do_not_contact_reason', 500)
+        && isOptStr(data, 'contacted_at', 64)
+        && isOptStr(data, 'responded_at', 64)
+        && isOptStr(data, 'meeting_at', 64)
+        && isOptStr(data, 'converted_at', 64)
+        && isOptStr(data, 'last_activity_at', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeadActivity(data) {
+      return data.keys().hasAll(['ownerId', 'lead_id', 'kind', 'content', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'lead_id', 'kind', 'content', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.lead_id is string && isValidId(data.lead_id)
+        && data.kind in ['nota', 'ligacao', 'whatsapp', 'email', 'instagram', 'reuniao', 'ia', 'mudanca_etapa']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 4000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLeadTask(data) {
+      return data.keys().hasAll(['ownerId', 'lead_id', 'title', 'done', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'lead_id', 'title', 'due_date', 'done', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.lead_id is string && isValidId(data.lead_id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 300
+        && isOptStr(data, 'due_date', 32)
+        && data.done is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(userId) && isOwner(userId);
+    }
+
+    match /user_settings/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserSettings(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserSettings(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'sender_name', 'company_name', 'offer_description', 'signature', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(userId) && isOwner(userId);
+    }
+
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() && isValidId(leadId)
+        && isValidLead(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(leadId)
+        && isValidLead(incoming())
+        && isOwner(existing().ownerId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'segment', 'cnpj', 'cnpj_norm', 'country', 'state', 'city',
+            'neighborhood', 'postal_code', 'address', 'phone', 'phone_norm', 'whatsapp',
+            'email', 'instagram', 'facebook', 'website', 'domain_norm',
+            'has_google_business', 'reviews_count', 'assignee', 'notes', 'source_detail',
+            'score', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'stage', 'score', 'contacted_at', 'responded_at', 'meeting_at', 'converted_at', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'site_status', 'site_check_notes', 'site_checked_at', 'score', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'do_not_contact', 'do_not_contact_reason', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'last_activity_at', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerified() && isValidId(leadId) && isOwner(existing().ownerId);
+    }
+
+    match /lead_activities/{activityId} {
+      allow get: if isValidId(activityId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() && isValidId(activityId)
+        && isValidLeadActivity(incoming())
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/leads/$(incoming().lead_id))
+        && get(/databases/$(database)/documents/leads/$(incoming().lead_id)).data.ownerId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(activityId) && isOwner(existing().ownerId);
+    }
+
+    match /lead_tasks/{taskId} {
+      allow get: if isValidId(taskId) && isOwner(existing().ownerId);
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() && isValidId(taskId)
+        && isValidLeadTask(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/leads/$(incoming().lead_id))
+        && get(/databases/$(database)/documents/leads/$(incoming().lead_id)).data.ownerId == request.auth.uid;
+      allow update: if isVerified() && isValidId(taskId)
+        && isValidLeadTask(incoming())
+        && isOwner(existing().ownerId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().lead_id == existing().lead_id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['done', 'title', 'due_date', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(taskId) && isOwner(existing().ownerId);
+    }
+  }
+}

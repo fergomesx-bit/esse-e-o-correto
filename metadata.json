@@ -1,0 +1,8 @@
+{
+  "name": "LeadHunter",
+  "description": "Encontre, organize e aborde empresas sem site ou com presença digital fraca.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

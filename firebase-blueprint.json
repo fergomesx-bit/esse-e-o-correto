@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile linked to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Prospected business record owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "segment": { "type": "string", "maxLength": 100 },
+        "cnpj": { "type": "string", "maxLength": 32 },
+        "cnpj_norm": { "type": "string", "maxLength": 32 },
+        "country": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 10 },
+        "city": { "type": "string", "maxLength": 120 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "postal_code": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "phone_norm": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "instagram": { "type": "string", "maxLength": 160 },
+        "facebook": { "type": "string", "maxLength": 200 },
+        "website": { "type": "string", "maxLength": 250 },
+        "domain_norm": { "type": "string", "maxLength": 250 },
+        "has_google_business": { "type": "boolean" },
+        "reviews_count": { "type": "integer" },
+        "site_status": {
+          "type": "string",
+          "enum": [
+            "nao_verificado",
+            "sem_site_identificado",
+            "sem_site_confirmado",
+            "possui_site",
+            "fora_do_ar",
+            "desatualizado"
+          ]
+        },
+        "site_check_notes": { "type": "string", "maxLength": 1000 },
+        "site_checked_at": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "source_detail": { "type": "string", "maxLength": 200 },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "novo",
+            "qualificado",
+            "primeiro_contato",
+            "aguardando",
+            "respondeu",
+            "reuniao",
+            "proposta",
+            "negociacao",
+            "convertido",
+            "perdido"
+          ]
+        },
+        "assignee": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "do_not_contact": { "type": "boolean" },
+        "do_not_contact_reason": { "type": "string", "maxLength": 500 },
+        "score": { "type": "integer" },
+        "contacted_at": { "type": "string", "maxLength": 64 },
+        "responded_at": { "type": "string", "maxLength": 64 },
+        "meeting_at": { "type": "string", "maxLength": 64 },
+        "converted_at": { "type": "string", "maxLength": 64 },
+        "last_activity_at": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "country",
+        "has_google_business",
+        "site_status",
+        "source",
+        "stage",
+        "do_not_contact",
+        "score",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeadActivity": {
+      "title": "LeadActivity",
+      "description": "Interaction or stage-change log entry belonging to a Lead.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lead_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": {
+          "type": "string",
+          "enum": ["nota", "ligacao", "whatsapp", "email", "instagram", "reuniao", "ia", "mudanca_etapa"]
+        },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "lead_id", "kind", "content", "createdAt"]
+    },
+    "LeadTask": {
+      "title": "LeadTask",
+      "description": "Follow-up task associated with a Lead.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lead_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "due_date": { "type": "string", "maxLength": 32 },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "lead_id", "title", "done", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Outreach sender profile and signature settings for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender_name": { "type": "string", "maxLength": 160 },
+        "company_name": { "type": "string", "maxLength": 160 },
+        "offer_description": { "type": "string", "maxLength": 1000 },
+        "signature": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account metadata, strictly readable and writable only by the owning user."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "User-owned prospected company leads."
+    },
+    "/lead_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/LeadActivity" },
+      "description": "User-owned activity timeline records linked to a Lead."
+    },
+    "/lead_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/LeadTask" },
+      "description": "User-owned follow-up tasks linked to a Lead."
+    },
+    "/user_settings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User-owned sender preferences used by the AI Assistant."
+    }
+  }
+}

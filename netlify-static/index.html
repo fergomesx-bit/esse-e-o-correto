@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeadHunter — Encontre empresas sem site para prospectar</title>
+  <meta name="description" content="Organize empresas, descubra quem não tem site, priorize oportunidades e aborde com mensagens personalizadas." />
+  <meta property="og:title" content="LeadHunter — Encontre empresas sem site para prospectar" />
+  <meta property="og:description" content="Organize empresas, descubra quem não tem site, priorize oportunidades e aborde com mensagens personalizadas." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <div id="view-landing" class="page-wrap">
+    <div class="grid-paper" aria-hidden="true"></div>
+    <header class="landing-header">
+      <a href="#home" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        </span>
+        <span class="brand-name">LeadHunter</span>
+      </a>
+      <button type="button" id="landing-nav-btn" class="btn btn-outline">Entrar</button>
+    </header>
+
+    <main class="landing-main">
+      <div class="signature-wrap">
+        <img src="./assets/felipe-gomes-signature.png" alt="Felipe Gomes" class="signature-img" />
+      </div>
+      <p class="eyebrow eyebrow-selected">Prospecção para quem vende sites</p>
+      <h1 class="hero-title">
+        Ache as empresas que ainda <span class="text-primary">não têm site</span> — e fale com elas primeiro.
+      </h1>
+      <p class="hero-subtitle">
+        Organize seus leads, confira a presença digital de cada um e acompanhe toda a negociação num só lugar.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="landing-cta-btn" class="btn btn-primary btn-lg">
+          <span>Começar agora</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <section class="features-grid" aria-label="Recursos">
+        <article class="surface card">
+          <div class="card-icon">📊</div>
+          <h2>Importe sua lista</h2>
+          <p>Planilha ou cadastro manual, sem duplicar CNPJ, telefone ou site.</p>
+        </article>
+        <article class="surface card">
+          <div class="card-icon">📡</div>
+          <h2>Verifique sites</h2>
+          <p>Classifica quem não tem site, quem está fora do ar e quem está desatualizado.</p>
+        </article>
+        <article class="surface card">
+          <div class="card-icon">📋</div>
+          <h2>Funil comercial</h2>
+          <p>Do novo lead ao cliente convertido, com histórico e próximos passos.</p>
+        </article>
+        <article class="surface card">
+          <div class="card-icon">💬</div>
+          <h2>Mensagens prontas</h2>
+          <p>WhatsApp, Instagram e e-mail escritos com os dados reais da empresa.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <p class="footer-author">Feito e assinado por Felipe Gomes</p>
+      <a href="./privacidade.html" class="footer-link">Política de privacidade</a>
+    </footer>
+  </div>
+
+  <div id="view-auth" class="auth-wrap hidden">
+    <div class="grid-paper" aria-hidden="true"></div>
+    <div class="auth-box">
+      <a href="#home" class="brand brand-center">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        </span>
+        <span class="brand-name">LeadHunter</span>
+      </a>
+      <div class="surface auth-card">
+        <h1>Entrar</h1>
+        <p class="muted">Acesse sua conta para gerenciar empresas, funil comercial e mensagens.</p>
+        <button type="button" id="google-signin-btn" class="btn btn-outline btn-full">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          <span>Continuar com Google</span>
+        </button>
+        <p class="auth-note">Seus dados ficam protegidos e vinculados à sua conta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-app" class="app-shell hidden">
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-top">
+        <a href="#dashboard" class="brand">
+          <span class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+          </span>
+          <span class="brand-name">LeadHunter</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <p class="nav-label">Prospecção</p>
+        <button type="button" class="nav-item" data-tab="dashboard">Dashboard</button>
+        <button type="button" class="nav-item" data-tab="leads">Leads encontrados</button>
+        <button type="button" class="nav-item" data-tab="sem-site">Leads sem site</button>
+        <p class="nav-label">Comercial</p>
+        <button type="button" class="nav-item" data-tab="crm">CRM comercial</button>
+        <button type="button" class="nav-item" data-tab="modelos">Modelos de abordagem</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="signout-btn" class="nav-item">Sair</button>
+        <p id="user-email" class="user-email"></p>
+      </div>
+    </aside>
+
+    <div class="app-main-wrap">
+      <header class="mobile-header">
+        <button type="button" id="mobile-menu-btn" class="btn btn-outline btn-sm">Menu</button>
+        <span class="brand-name">LeadHunter</span>
+      </header>
+      <main id="app-content" class="app-content"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
